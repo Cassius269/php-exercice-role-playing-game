@@ -1,5 +1,5 @@
 <?php
-namespace App\Entity; // Nommage de l'espace de nom
+namespace App\Entity; // déclaration de l'espace de nom
 
 Class Warrior extends Character {
     // Les constantes
@@ -12,7 +12,7 @@ Class Warrior extends Character {
         parent::__construct($name, $strength,$intelligence);
     }
 
-    // Le getteur et setteur
+    // Le getteur et setteur de l'armure
     public function getArmory(): int
     {
         return $this->armory;
@@ -25,20 +25,12 @@ Class Warrior extends Character {
 
     public function defend()
     {
-        // avec peu d'énergie, la défense est nulle
-        if ($this->getEnergy() <= 20) {
-            return 0;
-        }
-        // Sinon l'armure et de l'energie supérieur à 20 augmente la défense
-        return $this->getEnergy() - 20 + $this->getArmory();
+        $baseDefense = parent::defend(); // Stocker la défense de base dans une variable
+
+        // Ajouter à la défense de base la protection apportée par l'armure
+        return $baseDefense + $this->getArmory();
     }
 
-    /*
-        Assurez-vous que le guerrier a suffisamment d'endurance (30 points) pour effectuer l'attaque. powerStrike(), dépense 30 points d’endurance à chaque utilisation.​
-        Multipliez la force du guerrier par 1.5 fois pour obtenir les dégâts.​
-        Réduisez les dégâts en tenant compte de la défense de la cible.​
-        Soustrayez les dégâts calculés de la santé de la cible. Assurez-vous que la santé ne tombe pas en dessous de zéro.​
-    */
     public function powerstrike(Character $target):void
     {
         if($this->getEnergy() >= self::MIN_ENERGY_STRIKE){

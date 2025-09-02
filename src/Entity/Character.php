@@ -1,5 +1,5 @@
 <?php
-namespace App\Entity; // Nommage de l'espace de nom
+namespace App\Entity; // déclaration de l'espace de nom
 class Character {
     // Les constantes
     public const MIN_NAME = 3;
@@ -9,6 +9,7 @@ class Character {
     public const COST_LOSE_INTELLIGENCE = 3;
     public const COST_LOSE_ENERGY = 15;
     public const BASE_HEAL = 10;
+    public const LIMIT_ENERGY_DEFENSE = 20;
 
 
     private int $energy=100;
@@ -91,10 +92,10 @@ public function setEnergy(int $energy):void
 // La méthode de défense
 public function defend()
 {
-           if ($this->getEnergy() <= 20) {
+        if ($this->getEnergy() <= self::LIMIT_ENERGY_DEFENSE) {
             return 0;
         }
-        return $this->getEnergy() - 20;
+        return $this->getEnergy() - self::LIMIT_ENERGY_DEFENSE;
 }
 
 // La méthode d'attaque
