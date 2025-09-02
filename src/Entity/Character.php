@@ -1,5 +1,5 @@
 <?php
-
+namespace App\Entity; // Nommage de l'espace de nom
 class Character {
     // Les constantes
     public const MIN_NAME = 3;
@@ -32,7 +32,7 @@ public function getName(): string
 public function setName(string $name): void
 {
     if(strlen($name)< self::MIN_NAME || strlen($name)> self::MAX_NAME){
-        throw new Exception('longueur incorrect du nom');
+        throw new \Exception('longueur incorrect du nom');
     }
     $this->name = $name;
 }
@@ -46,7 +46,7 @@ public function getLevelLife():int
 public function setLevelLife(int $levelLife):void
 {
     if($levelLife< self::MIN_STAT || $levelLife> self::MAX_STAT){
-        throw new Exception('Quantité de vie incorrecte');
+        throw new \Exception('Quantité de vie incorrecte');
     }   
     $this->levelLife = (int) round($levelLife);
 }
@@ -59,7 +59,7 @@ public function getStrength():int
 public function setStrength(int $strength):void
 {
     if($strength<self::MIN_STAT || $strength> self::MAX_STAT){
-        throw new Exception('Quantité de force incorrecte');
+        throw new \Exception('Quantité de force incorrecte');
     }   
     $this->strength = $strength; 
 }
@@ -73,7 +73,7 @@ public function getIntelligence():int
 public function setIntelligence(int $intelligence): void
 {    
     if($intelligence<0 || $intelligence>100){
-        throw new Exception('Quantité d\'intelligence incorrecte');
+        throw new \Exception('Quantité d\'intelligence incorrecte');
     }  
     $this->intelligence = $intelligence;
 }
@@ -101,7 +101,7 @@ public function defend()
     public function attack(Character $ennemy): void // avec le mot-clé pouvoir accéder à l'objet courant à la fin de l'execution de la méthode
     {
         if($this->getEnergy() < 15) {
-            throw new Exception("{$this->getName()} does not have enough stamina");
+            throw new \Exception("{$this->getName()} does not have enough stamina");
             return;
         }
 

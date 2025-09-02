@@ -1,10 +1,13 @@
 <?php
 
-// Importer l'entité Character
-require_once '../src/Entity/Character.php';
+require_once "../src/Entity/Character.php";
 
+// Importer l'entité Character
+use App\Entity\Character;
+
+ 
 // Créer de nouveaux personnages avec leurs caractéristiques
-$godzilla =  new Character("Godzila",intelligence:70,strength:70);
+$godzilla = new Character(name: "Godzilla", intelligence: 70, strength: 70);
 $godzilla->setName('Godzila');
 $godzilla->setStrength(70);
 $godzilla->setIntelligence(50);
