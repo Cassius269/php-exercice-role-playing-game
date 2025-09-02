@@ -14,15 +14,88 @@ Méthode pour réduire le dommage reçu lors d'une attaque.​
     Réduction des dégâts basée sur l’énergie de la victime.​
     Pour chaque point d’énergie au-dessus de 20, la réduction des dégâts augmente de 1%.
 
-*/
+
+    */
 
 class Character {
-    public string $name;
-    public int $levelLife = 100;
-    public int $strength;
-    public int $intelligence;
-    public int $energy = 100;
-    public float $damage;
+    private string $name;
+    private int $levelLife = 100;
+    private int $strength;
+    private int $intelligence;
+    private int $energy = 100;
+    private float $damage;
+
+
+public function __construct($name, $levelLife, $strength, $intelligence, $energy)
+{
+    $this->name = $name;
+    $this->levelLife = $levelLife;
+    $this->strength = $strength;
+    $this->intelligence = $intelligence;
+    $this->energy = $energy;
+}
+
+public function getName(): string
+{
+    return $this->name;
+} 
+
+public function setName(string $name): void
+{
+    $this->name = $name;
+}
+
+public function getLevelLife():int
+{
+    return $this->levelLife;
+}
+
+
+public function setLevelLife(int $levelLife):void
+{
+    $this->levelLife = $levelLife;
+}
+
+public function getStrength():int
+{
+    return $this->strength;
+}
+
+public function setStrength(int $strength):void
+{
+    $this->strength = $strength; 
+}
+
+public function getIntelligence():int
+{
+    return $this->intelligence;
+} 
+
+public function setIntelligence(int $intelligence): void
+{
+    $this->intelligence = $intelligence;
+}
+
+public function getEnergy():int
+{
+    return $this->energy;
+}
+
+public function setEnergy(int $energy):void
+{
+    $this->energy =  $energy;
+}
+
+public function getDamage():int
+{
+    return $this->damage;
+}
+
+public function setDamage(int $damage):void
+{
+    $this->damage = $damage;
+}
+
 
 public function defend(Character $attacker)
 {
