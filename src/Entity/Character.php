@@ -1,34 +1,29 @@
 <?php
-/*
-Méthodes à Implémenter:​
-    attack():​
-Méthode permettant à un personnage d'attaquer un autre personnage.​
-    Le dommage infligé sera aléatoire entre 0 et 1 et sera multiplié par la force de l'attaquant.​
-    Chaque attaque consomme 15 d'énergie. Si le joueur n’a pas assez d’énergie alors il ne peut attaquer.​
-    Le personnage attaqué perd 3 d’intelligence a chaque attaque.​
-
-​
-
-    defend():​
-Méthode pour réduire le dommage reçu lors d'une attaque.​
-    Réduction des dégâts basée sur l’énergie de la victime.​
-    Pour chaque point d’énergie au-dessus de 20, la réduction des dégâts augmente de 1%.
-
-
-    */
 
 class Character {
+    // Les constantes
+    public const MIN_NAME = 3;
+    public const MAX_NAME = 20;  
+    public const MIN_STAT = 0;
+    public const MAX_STAT = 100;
+    public const COST_LOSE_INTELLIGENCE = 3;
+    public const COST_LOSE_ENERGY = 15;
+    public const BASE_HEAL = 10;
+
+
+    private int $energy=100;
+    private int $levelLife=100;
+    
+    // Le constructeur
 public function __construct(
     private string $name,
     private int $strength,
-    private int $energy,
-    private int $levelLife=100,
-    private int $intelligence = 100,
-    private ?int $damage = null)
+    private int $intelligence)
 {
   
 }
 
+// Les getteurs et les setteurs
 public function getName(): string
 {
     return $this->name;
@@ -36,7 +31,7 @@ public function getName(): string
 
 public function setName(string $name): void
 {
-    if(strlen($name)<3 || strlen($name)>20){
+    if(strlen($name)< self::MIN_NAME || strlen($name)> self::MAX_NAME){
         throw new Exception('longueur incorrect du nom');
     }
     $this->name = $name;
@@ -50,10 +45,10 @@ public function getLevelLife():int
 
 public function setLevelLife(int $levelLife):void
 {
-    if($levelLife<0 || $levelLife>100){
+    if($levelLife< self::MIN_STAT || $levelLife> self::MAX_STAT){
         throw new Exception('Quantité de vie incorrecte');
     }   
-    $this->levelLife = $levelLife;
+    $this->levelLife = (int) round($levelLife);
 }
 
 public function getStrength():int
@@ -63,7 +58,7 @@ public function getStrength():int
 
 public function setStrength(int $strength):void
 {
-    if($strength<0 || $strength>100){
+    if($strength<self::MIN_STAT || $strength> self::MAX_STAT){
         throw new Exception('Quantité de force incorrecte');
     }   
     $this->strength = $strength; 
@@ -93,56 +88,43 @@ public function setEnergy(int $energy):void
     $this->energy =  $energy;
 }
 
-public function getDamage():int
+// La méthode de défense
+public function defend()
 {
-    return $this->damage;
+           if ($this->getEnergy() <= 20) {
+            return 0;
+        }
+        return $this->getEnergy() - 20;
 }
 
-public function setDamage(float $damage):void
-{
-   $this->damage = $damage;
-}
-
-
-public function defend(Character $attacker)
-{
-            // Diminuer
-                if($this->energy >= 20){
-                    $minimizeAttaque = round($attacker->getDamage() * 0.01)
-;
-
-                    // $this->levelLife+=(int) $minimizeAttaque;
-                    $this->setLevelLife($this->getLevelLife()+$minimizeAttaque);
-                }
-}
-
-    public function attack(Character $ennemy): static // avec le mot-clé pouvoir accéder à l'objet courant à la fin de l'execution de la méthode
+// La méthode d'attaque
+    public function attack(Character $ennemy): void // avec le mot-clé pouvoir accéder à l'objet courant à la fin de l'execution de la méthode
     {
-        $damage = rand(0, 100) / 100 * $this->strength;
-        $this->damage =$damage;
-
-        try {
-            if($this->getEnergy()>=15){
-                // $this->energy-=15;
-                $this->setEnergy($this->getEnergy()-15);
-                echo 'Il te reste ' . $this->energy . ' d\'énergie';
-                // $ennemy->intelligence-=3;
-                $ennemy->setIntelligence($ennemy->getIntelligence()-3);
-                // $ennemy->levelLife-= (int) $damage;
-                $ennemy->setLevelLife( ($ennemy->getLevelLife()-$damage));
-            }else {
-                echo 'Tu ne peux pas attaquer';
-            }
-        }catch(Exception $e){
-            throw $e->getMessage();
+        if($this->getEnergy() < 15) {
+            throw new Exception("{$this->getName()} does not have enough stamina");
+            return;
         }
 
-        return $this;
+        $randomFactor = rand(0, 100) / 100;
+        $damage = $randomFactor * $this->getStrength();
+
+        $this->setEnergy($this->getEnergy() - 15);
+        $damageFinal = $damage * (1 - $ennemy->defend() / 100);
+        $levelLife = $ennemy->getLevelLife() - $damageFinal;
+
+        if ($levelLife < 0){
+            $ennemy->setLevelLife(0);
+        } else {
+            $ennemy->setLevelLife((int) $levelLife);
+        }
+
+        $ennemy->setIntelligence($ennemy->getIntelligence() - 3);
     }
 
+    // La méthode de guérison
     public function heal(): void
     {
     //    $this->levelLife+= round(10 + ($this->intelligence/100));
-    $this->setLevelLife($this->getLevelLife() + round(10 + ($this->intelligence/100)));
+    $this->setLevelLife($this->getLevelLife() + round(self::BASE_HEAL + ($this->intelligence/100)));
     }
 }
