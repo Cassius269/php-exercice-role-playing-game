@@ -4,12 +4,12 @@
 require_once '../src/Entity/Character.php';
 
 // Créer de nouveaux personnages avec leurs caractéristiques
-$godzilla =  new Character("Godzila",70,70,50,40,50);
+$godzilla =  new Character("Godzila",intelligence:70,strength:70,energy:40, levelLife:100);
 $godzilla->setName('Godzila');
 $godzilla->setStrength(70);
 $godzilla->setIntelligence(50);
 
-$kong = new Character("Kong", 78,80, 20,15);
+$kong = new Character("Kong", intelligence:70,strength:70,energy:40, levelLife:100);
 $kong->setName('Kong');
 $kong->setLevelLife(70); // écraser la valeur par défaut
 $kong->setIntelligence(80);
