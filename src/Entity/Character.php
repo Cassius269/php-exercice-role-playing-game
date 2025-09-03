@@ -1,6 +1,8 @@
 <?php
 namespace App\Entity; // déclaration de l'espace de nom
-class Character {
+
+// Rendre la classe abstraite, le rendant non instanciable directement
+abstract class Character {
     // Les constantes
     public const MIN_NAME = 3;
     public const MAX_NAME = 20;  
@@ -12,14 +14,14 @@ class Character {
     public const LIMIT_ENERGY_DEFENSE = 20;
 
 
-    private int $energy=100;
-    private int $levelLife=100;
+    protected int $energy=100;
+    protected int $levelLife=100;
     
     // Le constructeur
 public function __construct(
-    private string $name,
-    private int $strength,
-    private int $intelligence)
+    protected string $name,
+    protected int $strength,
+    protected int $intelligence)
 {
   
 }
@@ -128,4 +130,7 @@ public function defend()
     //    $this->levelLife+= round(10 + ($this->intelligence/100));
     $this->setLevelLife($this->getLevelLife() + round(self::BASE_HEAL + ($this->intelligence/100)));
     }
+
+    // Ajout d'une nouvelle méthode abstraite avec sa signature
+    abstract public function inspect():string;
 }

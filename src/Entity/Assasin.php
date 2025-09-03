@@ -9,9 +9,12 @@ class Assassin extends Character {
 
      private int $agility;
     // Le constructeur
-    public function __construct(string $name, int $strength, int $intelligence)
+    public function __construct(string $name, int $strength, int $intelligence, int $agility)
     {
+        // Utilisation du constructeur du parent
         parent::__construct($name, $strength, $intelligence);
+        // Ajout de l'agilité au constructeur au moment de l'instanciation d'un personnage de type assassin
+        $this->agility = $agility;
     }
 
     // Les getteur et setteur de l'agilité
@@ -76,5 +79,11 @@ class Assassin extends Character {
 
         // Sinon il perd de l'énergie comme d'habitude de 20 points
         return $baseDefense;
+    }
+
+    // Implémentation de la méthode abstraite inspect() dans la classe enfant Assassin
+    public function inspect():string
+    {
+        return "Je suis un assasin du nom de {$this->getName()}, avec {$this->getStrength()} de force, avec {$this->getIntelligence()} d'intelligence, et avec {$this->getLevelLife()} de vie, avec {$this->getEnergy()} d'énergie et avec {$this->getAgility()} d'agilité";
     }
 }

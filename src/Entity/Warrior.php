@@ -48,4 +48,10 @@ Class Warrior extends Character {
             }
         }
     }
+
+    // Implémentation de la méthode abstraite inspect() dans la classe enfant Warrior
+    public function inspect():string
+    {
+        return "Je suis un warrior du nom de {$this->getName()}, avec {$this->getStrength()} de force, avec {$this->getIntelligence()} d'intelligence, avec {$this->getEnergy()} d'énergie, avec {$this->getLevelLife()} de vie et avec {$this->getArmory()} d'armure";
+    }
 }
