@@ -65,7 +65,7 @@ Class Warrior extends Character  implements SpecialAbilityInterface {
 
     public function getAbilityName(): string
     {
-        return 'attaque surpuissante';
+        return 'power strike';
     }
     
 }

@@ -1,21 +1,12 @@
 <?php
-
 namespace App\Entity;
 
+require_once 'Interface/SpecialAbilityInterface.php';
+
+use App\Entity\Interface\SpecialAbilityInterface;
 use Exception;
 
-/*
-    Créez une classe Arena avec une méthode :​
-    public function playRound(Character $attacker, Character $defender): void​
-    Elle doit :​
-    Avant de commencer, vérifier que les deux personnages ont encore des points de vie (health > 0). Si l’un d’eux est à 0, afficher un message et ne pas exécuter le round.​
-    Faire attaquer l’attaquant (attack()).​
-    Si l’attaquant implémente la méthode utilisée useAbility() (par ex. 40 % de chances).​
-    Faire se soigner le défenseur (heal()).​
-*/
-
-
-class Arena {
+class Arena  {
     public function playRound(Assassin $attacker, Warrior $defender):void
     {
         if($attacker->getLevelLife()<=0 || $defender->getLevelLife()<=0){
@@ -23,6 +14,9 @@ class Arena {
         }
 
         $attacker->attack($defender);
+        if($attacker instanceof SpecialAbilityInterface && rand(0,100) <= 40){
+            $$attacker->useAbility($defender);
+        }
 
         $defender->heal();
     }

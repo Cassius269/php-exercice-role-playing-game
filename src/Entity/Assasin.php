@@ -9,8 +9,10 @@ use Exception;
 class Assassin extends Character implements SpecialAbilityInterface {
     // Les constantes
     public const ADDITIONNAL_DEFENSE_POINTS = 10;
+    public const ENERGY_COST_BY_SNEAK_ATTAQUE = 40;
 
-     private int $agility;
+    // La propriété additionnelle par rapport au parent
+    private int $agility;
     // Le constructeur
     public function __construct(string $name, int $strength, int $intelligence, int $agility)
     {
@@ -84,24 +86,26 @@ class Assassin extends Character implements SpecialAbilityInterface {
         return $baseDefense;
     }
 
-    
-    /*
-        Assurez-vous que l'assassin a assez d'endurance (au moins 20 points) pour effectuer une attaque furtive.​
 
-    Si l'attaque est possible, déduisez 40 points d'endurance.​
+    // Méthode de l'attaque furtive
+    public function sneakAttack(Character $target):void{
+        echo 'Je fais une attaque furtive';
+        if($this->getEnergy()<= self::LIMIT_ENERGY_DEFENSE){
+            throw new Exception('Attaque furtive impossible car énergie insufisante');
+        }
 
-    Calculer le bonus en divisant l’agilité par 100.​
+        $this->setEnergy($this->getEnergy()- self::ENERGY_COST_BY_SNEAK_ATTAQUE); // diminution de l'énergie
+        $bonus = $this->getAgility()/100;
+        $brutDamage = $this->getStrength()*$bonus;
+        $netDamage= $brutDamage - $target->defend(); // calcul des dommages nets
+        
+        if ($netDamage < 0) {
+            $netDamage = 0; // Aucun soin si le dommage net est négatif
+        }
+        $target->setLevelLife($this->getLevelLife() - $netDamage); // diminution de la vie de la cible
 
-    Calculez les dégâts de l'attaque furtive en multipliant la force par le bonus.​
+        echo "{$target} a subi une attaque furtive avec {$netDamage} de dommages nets et il reste à {$target->getName()} {$target->getLevelLife()} de vie";
 
-    Réduisez les dégâts infligés par la défense de la cible.​
-
-    Soustrayez les dégâts de la santé de la cible et mettez à jour sa santé.​
-
-    Affichez un message décrivant l'attaque, les dégâts infligés, et la santé restante de la cible.
-    */
-    public function sneakAttack():void{
-        echo 'Je fais un sneakAttaque';
     }
 
     // Implémentation de la méthode abstraite inspect() dans la classe enfant Assassin
@@ -113,11 +117,11 @@ class Assassin extends Character implements SpecialAbilityInterface {
     // Implémenter les méthodes de l'interface SpecialAbility
     public function useAbility(?Character $target):void
     {
-        $this->sneakAttack();
+        $this->sneakAttack($target);
     }
 
     public function getAbilityName(): string
     {
-        return 'attaque du serpent';
+        return 'sneak attaque';
     }
 }
