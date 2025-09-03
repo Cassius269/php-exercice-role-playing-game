@@ -40,3 +40,6 @@ $duponty = new Warrior('Duponty', 100, 80, 40);
 echo $john->inspect();
 echo '<br>';
 echo $duponty->inspect();
+
+// Tester l'interface
+$duponty->useAbility($john);

@@ -81,9 +81,25 @@ class Assassin extends Character {
         return $baseDefense;
     }
 
+    
+    public function sneakAttack():void{
+        echo 'Je fais un sneakAttaque';
+    }
+
     // Implémentation de la méthode abstraite inspect() dans la classe enfant Assassin
     public function inspect():string
     {
         return "Je suis un assasin du nom de {$this->getName()}, avec {$this->getStrength()} de force, avec {$this->getIntelligence()} d'intelligence, et avec {$this->getLevelLife()} de vie, avec {$this->getEnergy()} d'énergie et avec {$this->getAgility()} d'agilité";
+    }
+
+    // Implémenter les méthodes de l'interface SpecialAbility
+    public function useAbility(?Character $target):void
+    {
+        $this->sneakAttack();
+    }
+
+    public function getAbilityName(): string
+    {
+        return 'attaque du serpent';
     }
 }

@@ -1,8 +1,10 @@
 <?php
 namespace App\Entity; // déclaration de l'espace de nom
 
+use App\Entity\Interface\SpecialAbilityInterface;
+
 // Rendre la classe abstraite, le rendant non instanciable directement
-abstract class Character {
+abstract class Character implements SpecialAbilityInterface {
     // Les constantes
     public const MIN_NAME = 3;
     public const MAX_NAME = 20;  

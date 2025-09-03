@@ -54,4 +54,16 @@ Class Warrior extends Character {
     {
         return "Je suis un warrior du nom de {$this->getName()}, avec {$this->getStrength()} de force, avec {$this->getIntelligence()} d'intelligence, avec {$this->getEnergy()} d'énergie, avec {$this->getLevelLife()} de vie et avec {$this->getArmory()} d'armure";
     }
+
+    // Implémenter les méthodes de l'interface SpecialAbilityInterface
+    public function useAbility($target): void
+    {
+        $this->powerstrike($target);
+    }
+
+    public function getAbilityName(): string
+    {
+        return 'attaque surpuissante';
+    }
+    
 }
