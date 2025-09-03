@@ -1,9 +1,12 @@
 <?php
 namespace App\Entity;
 
+require_once 'Interface/SpecialAbilityInterface.php';
+
+use App\Entity\Interface\SpecialAbilityInterface;
 use Exception;
 
-class Assassin extends Character {
+class Assassin extends Character implements SpecialAbilityInterface {
     // Les constantes
     public const ADDITIONNAL_DEFENSE_POINTS = 10;
 
@@ -82,6 +85,21 @@ class Assassin extends Character {
     }
 
     
+    /*
+        Assurez-vous que l'assassin a assez d'endurance (au moins 20 points) pour effectuer une attaque furtive.​
+
+    Si l'attaque est possible, déduisez 40 points d'endurance.​
+
+    Calculer le bonus en divisant l’agilité par 100.​
+
+    Calculez les dégâts de l'attaque furtive en multipliant la force par le bonus.​
+
+    Réduisez les dégâts infligés par la défense de la cible.​
+
+    Soustrayez les dégâts de la santé de la cible et mettez à jour sa santé.​
+
+    Affichez un message décrivant l'attaque, les dégâts infligés, et la santé restante de la cible.
+    */
     public function sneakAttack():void{
         echo 'Je fais un sneakAttaque';
     }

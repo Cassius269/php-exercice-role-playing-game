@@ -1,7 +1,9 @@
 <?php
 namespace App\Entity; // déclaration de l'espace de nom
 
-Class Warrior extends Character {
+use App\Entity\Interface\SpecialAbilityInterface;
+
+Class Warrior extends Character  implements SpecialAbilityInterface {
     // Les constantes
     public const COST_LOSE_ENERGY_STRIKE = 30; 
     public const MIN_ENERGY_STRIKE = 30; 
